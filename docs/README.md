@@ -1,39 +1,41 @@
 # Kanvas documentation
 
-Kanvas is a collaborative project management tool: shared boards, drag-and-drop
-cards, per-card comments, notifications and live board updates. These docs describe
-the code as it is in the repository. They were reconstructed from the source on
-2026-12-05.
+Kanvas is a collaborative project management tool: shared boards, drag-and-drop cards, per-card
+comments, in-app notifications and live board updates. It is one Node.js process (Express 5 and
+Socket.IO) with a React single-page app and MongoDB. These docs describe the code as it is at
+commit `66434e8`.
 
-Start with the [architecture overview](architecture/README.md) if you are new to the
-code. For the root-level project overview, setup commands and configuration, see the
-repository [README](../README.md).
+## The five pillars
 
-## What each folder holds
+| # | Pillar | What it answers | Start here |
+|---|--------|-----------------|------------|
+| 1 | Docs as Code | How these docs are written, reviewed and kept current | [01-docs-as-code](01-docs-as-code/README.md) |
+| 2 | arc42 | The whole architecture, in 12 standard sections | [02-arc42](02-arc42/README.md) |
+| 3 | C4 model | Architecture diagrams: context → containers → components → code | [03-c4-model](03-c4-model/README.md) |
+| 4 | ADR (MADR) | Why each significant technical decision was made | [04-adr](04-adr/README.md) |
+| 5 | RTM | Requirement → design → code → test, and the gaps | [05-rtm](05-rtm/README.md) |
 
-| Folder | Contents |
-| --- | --- |
-| [architecture/](architecture/README.md) | arc42 architecture document, one file per section (sections 1 to 12). |
-| [adr/](adr/README.md) | Architecture Decision Records: why the main technical choices were made. Includes an [index](adr/README.md) and a [blank template](adr/template.md). |
-| [requirements/](requirements/traceability-matrix.md) | Requirements traceability matrix (RTM): each requirement linked to its design, its code and its tests. |
+## Where to start
 
-Other notes that already exist outside this folder and were not changed:
+| You are… | Read |
+|----------|------|
+| New to the project | [arc42 §1 Introduction](02-arc42/01-introduction-and-goals.md), then [C4 Level 1](03-c4-model/01-system-context.md) and [Level 2](03-c4-model/02-container.md) |
+| About to change the code | [Docs as Code guide](01-docs-as-code/README.md) and [ADR index](04-adr/README.md) |
+| Reviewing or testing | [Traceability matrix](05-rtm/README.md) |
+| Running or deploying it | [arc42 §7 Deployment view](02-arc42/07-deployment-view.md) |
 
-- `ARCHITECTURE.md`, `CLAUDE.md`, `Client.md`, `Config.md`, `Database.md`,
-  `Instruction.md`, `Middleware.md`, `Realtime.md`, `Services.md`, `ServerAPI.md`,
-  `Shared.md` in the repository root.
+## Other documentation
+
+These files live outside this folder. They were not changed by this documentation set.
+
+- `README.md` in the repository root: product overview, setup commands, configuration and security notes.
+- `ARCHITECTURE.md`, `ServerAPI.md`, `Realtime.md`, `Client.md`, `Config.md`, `Database.md`,
+  `Instruction.md`, `Middleware.md`, `Services.md`, `Shared.md` in the repository root: older notes
+  about parts of the system.
 - `obsidian-vault/` (Obsidian notes about the project).
 
-## Docs as code
+## Status
 
-These rules apply to this repository:
-
-1. Docs live in the repository next to the code.
-2. Docs are Markdown. Diagrams are Mermaid, so they render on GitHub.
-3. A change to behaviour, structure or configuration changes the matching docs in
-   the same pull request as the code.
-4. A new architectural decision gets a new ADR. An accepted ADR is never rewritten.
-   To change a decision, write a new ADR that supersedes the old one.
-5. Every new requirement gets a row in the [traceability matrix](requirements/traceability-matrix.md).
-6. Docs must match the code. If code and docs disagree, fix the docs in the same change
-   or record the gap in [risks and technical debt](architecture/11-risks-and-technical-debt.md).
+| Generated | Commit | Scope |
+|-----------|--------|-------|
+| 2026-12-06 | `66434e8` | Whole repository. Migrated from the 2026-12-05 layout (arc42 in `architecture/`, ADRs in `adr/`, RTM in `requirements/`) to the five pillars. Code as of this commit. |
